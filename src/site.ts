@@ -14,7 +14,7 @@ export const playStorePackage = 'com.tactilelogic.orderpocket';
  * Official App Store listing URL — set when the app is live on the App Store.
  * When undefined, download buttons show the App Store badge as “Coming soon”.
  */
-export const appStoreUrl: string | undefined = undefined;
+export const appStoreUrl = 'https://apps.apple.com/app/id6840420092';
 
 export const appStoreAvailable = Boolean(appStoreUrl);
 
