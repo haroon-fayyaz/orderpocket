@@ -1,4 +1,5 @@
 ---
+import DownloadButtons from './DownloadButtons.astro';
 import { appName, appTagline } from '../site';
 import icon from '../assets/icon.webp';
 import { pathTo } from '../lib/url';
@@ -15,16 +16,20 @@ const year = new Date().getFullYear();
       </a>
       <p class="footer-tagline">{appTagline}</p>
     </div>
-    <nav class="footer-nav" aria-label="Footer">
-      <ul>
-        <li><a href={pathTo('/')}>Home</a></li>
-        <li><a href={pathTo('/support')}>Support</a></li>
-        <li><a href={pathTo('/privacy-policy')}>Privacy Policy</a></li>
-      </ul>
-    </nav>
+    <div class="footer-aside">
+      <p class="footer-get">Available for Android and iOS</p>
+      <DownloadButtons size="sm" />
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href={pathTo('/')}>Home</a></li>
+          <li><a href={pathTo('/support')}>Support</a></li>
+          <li><a href={pathTo('/privacy-policy')}>Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
   </div>
   <div class="container footer-bottom">
-    <p>&copy; {year} {appName}. Android app for made-to-order businesses.</p>
+    <p>&copy; {year} {appName}. Mobile app for made-to-order businesses.</p>
   </div>
 </footer>
 
@@ -42,6 +47,20 @@ const year = new Date().getFullYear();
     gap: 2rem;
     align-items: start;
     padding-bottom: 2rem;
+  }
+
+  .footer-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.85rem;
+  }
+
+  .footer-get {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text);
   }
 
   .brand {
@@ -95,6 +114,10 @@ const year = new Date().getFullYear();
   @media (max-width: 640px) {
     .footer-inner {
       grid-template-columns: 1fr;
+    }
+
+    .footer-aside {
+      align-items: flex-start;
     }
   }
 </style>

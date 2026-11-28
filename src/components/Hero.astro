@@ -1,14 +1,14 @@
 ---
 import Button from './Button.astro';
+import DownloadButtons from './DownloadButtons.astro';
 import PhonePreview from './PhonePreview.astro';
-import { playStoreUrl } from '../site';
 import { pathTo } from '../lib/url';
 ---
 
 <section class="hero section">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="section-label">Offline-first · Android</p>
+      <p class="section-label">Offline-first · Android & iOS</p>
       <h1 class="hero-title display-serif">
         Own every custom order — not another lost chat thread.
       </h1>
@@ -17,8 +17,11 @@ import { pathTo } from '../lib/url';
         WhatsApp, Instagram, and phone orders into clear local records: customers,
         dates, payments, confirmations, and reminders — without a backend or account.
       </p>
+      <div class="hero-download">
+        <p class="hero-download-label">Available for Android and iOS</p>
+        <DownloadButtons size="md" />
+      </div>
       <div class="hero-actions">
-        <Button href={playStoreUrl} external size="lg">Download on Google Play</Button>
         <Button href={pathTo('/support')} variant="secondary" size="lg">How to get help</Button>
       </div>
       <p class="hero-footnote">
@@ -56,6 +59,17 @@ import { pathTo } from '../lib/url';
     font-size: 1.125rem;
     max-width: 48ch;
     margin-bottom: 1.75rem;
+  }
+
+  .hero-download {
+    margin-bottom: 1rem;
+  }
+
+  .hero-download-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 0.75rem;
   }
 
   .hero-actions {

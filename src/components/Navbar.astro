@@ -1,6 +1,6 @@
 ---
-import Button from './Button.astro';
-import { appName, playStoreUrl } from '../site';
+import DownloadButtons from './DownloadButtons.astro';
+import { appName } from '../site';
 import icon from '../assets/icon.webp';
 import { pathTo } from '../lib/url';
 
@@ -53,9 +53,7 @@ function isActive(route: string) {
           ))
         }
       </ul>
-      <Button href={playStoreUrl} external class="nav-cta" size="md">
-        Get on Google Play
-      </Button>
+      <DownloadButtons size="sm" class="nav-downloads" groupLabel="Download OrderPocket" />
     </div>
   </nav>
 </header>
@@ -148,6 +146,10 @@ function isActive(route: string) {
     gap: 1.5rem;
   }
 
+  .nav-downloads {
+    flex-shrink: 0;
+  }
+
   .nav-links {
     display: flex;
     align-items: center;
@@ -213,9 +215,9 @@ function isActive(route: string) {
       padding: 0.75rem 1rem;
     }
 
-    .nav-cta {
+    .nav-downloads {
       width: 100%;
-      text-align: center;
+      justify-content: center;
     }
 
     .nav-header {

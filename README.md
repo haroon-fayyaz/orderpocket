@@ -1,6 +1,6 @@
 # OrderPocket marketing site (Astro)
 
-Static site for the OrderPocket Android app. Deployed via **GitHub Actions** to **GitHub Pages**.
+Static site for the OrderPocket app (Android and iOS). Deployed via **GitHub Actions** to **GitHub Pages**.
 
 ## Live URL (default)
 
@@ -25,7 +25,7 @@ Monorepo project site:
 ## Pages
 
 - `/` — Home
-- `/support` — FAQs (no contact form)
+- `/support` — FAQs, troubleshooting, and support contact form
 - `/privacy-policy` — Privacy policy
 
 ## Local development

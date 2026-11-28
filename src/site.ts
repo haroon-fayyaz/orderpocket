@@ -3,12 +3,24 @@
 export const appName = 'OrderPocket';
 
 export const appTagline =
-  'Turn scattered chat orders into records you own — offline on your Android phone.';
+  'Turn scattered chat orders into records you own — offline on your phone.';
 
 export const playStoreUrl =
   'https://play.google.com/store/apps/details?id=com.tactilelogic.orderpocket';
 
 export const playStorePackage = 'com.tactilelogic.orderpocket';
+
+/**
+ * Official App Store listing URL — set when the app is live on the App Store.
+ * When undefined, download buttons show the App Store badge as “Coming soon”.
+ */
+export const appStoreUrl: string | undefined = undefined;
+
+export const appStoreAvailable = Boolean(appStoreUrl);
+
+/** Public Google Form for support requests (must be publicly accessible). */
+export const supportFormUrl =
+  'https://forms.gle/RiysRQn6vVAhdvea8';
 
 export const brand = {
   primary: '#A97142',

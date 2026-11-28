@@ -25,7 +25,7 @@ const sections = [
 
 <MainLayout
   title="Privacy Policy"
-  description="How OrderPocket handles data on Android — local business records, optional Firebase analytics, and optional Google Form sync."
+  description="How OrderPocket handles data on your device — local business records, optional Firebase analytics, and optional Google Form sync."
 >
   <PageHeader
     eyebrow="Legal"
@@ -49,10 +49,10 @@ const sections = [
       <section id="introduction" class="policy-section">
         <h2>Introduction</h2>
         <p>
-          OrderPocket is an offline-first Android application for small made-to-order
-          businesses. This Privacy Policy describes how the app and this marketing website
-          handle information. It is written for transparency; only <strong>OrderPocket</strong>
-          can make it binding after legal review.
+          OrderPocket is an offline-first mobile application for small made-to-order
+          businesses, available on Android and iOS. This Privacy Policy describes how the app
+          and this marketing website handle information. It is written for transparency; only
+          <strong>OrderPocket</strong> can make it binding after legal review.
         </p>
         <p>
           OrderPocket is not directed at children and is intended as a business tool for shop
@@ -103,8 +103,9 @@ const sections = [
           included.
         </p>
         <p>
-          <strong>Google Play billing:</strong> Pro purchases are verified through Google Play.
-          Purchase history is handled under Google’s terms.
+          <strong>In-app purchases:</strong> Pro subscriptions are verified through Google Play on
+          Android and the Apple App Store on iOS. Purchase history is handled under each store
+          operator’s terms.
         </p>
         <p>
           <strong>This website:</strong> The static site does not include analytics or
@@ -126,12 +127,13 @@ const sections = [
       <section id="storage" class="policy-section">
         <h2>Data storage &amp; security</h2>
         <p>
-          Local records are protected by Android app sandboxing. Encrypted backups are
+          Local records are protected by each platform’s app sandbox. Encrypted backups are
           created only when you export them; you choose where the file is stored.
         </p>
         <p>
-          Automatic Android backup and cloud device transfer are disabled in the app so
-          customer data is not copied to a Google account without your explicit export.
+          <strong>Android:</strong> Automatic Android backup and cloud device transfer are disabled
+          in the app so customer data is not copied to a Google account without your explicit
+          export.
         </p>
       </section>
 
@@ -148,7 +150,7 @@ const sections = [
         <h2>Third-party services</h2>
         <p>Depending on your settings, the app may interact with:</p>
         <ul>
-          <li>Google Play (distribution and in-app purchases)</li>
+          <li>Google Play or the Apple App Store (distribution and in-app purchases)</li>
           <li>Google Analytics for Firebase (optional analytics)</li>
           <li>Firebase Authentication, Firestore, Cloud Messaging (optional product tips)</li>
           <li>Google Forms API (optional Pro connection to your Google account)</li>
@@ -201,9 +203,9 @@ const sections = [
       <section id="changes" class="policy-section">
         <h2>Changes to this policy</h2>
         <p>
-          Beta builds may change how data is stored or exported. Material changes should appear
-          here and in the in-app About / Privacy screens before wider release. The “Last updated”
-          date at the top will change when edits are published.
+          App updates may change how data is stored or exported. Material changes should appear
+          here and in the in-app About / Privacy screens. The “Last updated” date at the top will
+          change when edits are published.
         </p>
       </section>
 
@@ -228,7 +230,10 @@ const sections = [
         <ul>
           <li>Require sign-in to an OrderPocket account for core features</li>
           <li>Read private chat histories or notifications from other apps</li>
-          <li>Request broad storage permissions such as <code>MANAGE_EXTERNAL_STORAGE</code></li>
+          <li>
+            Request broad device storage access on Android (such as
+            <code>MANAGE_EXTERNAL_STORAGE</code>)
+          </li>
           <li>Run advertising based on your customer list</li>
         </ul>
       </section>

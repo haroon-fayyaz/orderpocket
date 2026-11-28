@@ -3,7 +3,10 @@ import MainLayout from '../layouts/MainLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FAQ from '../components/FAQ.astro';
 import type { FaqItem } from '../components/FAQ.astro';
+import Button from '../components/Button.astro';
+import DownloadButtons from '../components/DownloadButtons.astro';
 import { pathTo } from '../lib/url';
+import { appStoreAvailable, supportFormUrl } from '../site';
 
 const faqs: FaqItem[] = [
   {
@@ -14,7 +17,7 @@ const faqs: FaqItem[] = [
   {
     question: 'Can OrderPocket read my WhatsApp messages automatically?',
     answer:
-      'No. OrderPocket does not use Accessibility Services or notification listeners to inspect other apps. Content enters when you type, paste, or use Android’s share sheet to send text or images into OrderPocket.',
+      'No. OrderPocket does not inspect other apps in the background. On Android it does not use Accessibility Services or notification listeners. Content enters when you type, paste, or share text or images into OrderPocket.',
   },
   {
     question: 'How do I bring a customer message into an order?',
@@ -24,17 +27,17 @@ const faqs: FaqItem[] = [
   {
     question: 'Why does “Add to OrderPocket” not appear in every app?',
     answer:
-      'The text-selection action depends on each app. It tends to work in browsers and notes apps; WhatsApp and Instagram may not expose the action for every message type. Sharing via the system share sheet is the most reliable fallback.',
+      'The text-selection action depends on each app. It tends to work in browsers and notes apps; WhatsApp and Instagram may not expose the action for every message type. Sharing via the system share options is the most reliable fallback.',
   },
   {
     question: 'I lost my data after uninstalling. Can you restore it?',
     answer:
-      'OrderPocket does not keep a remote copy of your business data. Before uninstalling or resetting a phone, export an encrypted backup from the app and store the file and password somewhere safe. Backups cannot be opened without your password.',
+      'OrderPocket does not keep a remote copy of your business data. Before uninstalling or resetting your device, export an encrypted backup from the app and store the file and password somewhere safe. Backups cannot be opened without your password.',
   },
   {
     question: 'How do reminders and notifications work?',
     answer:
-      'Order scheduling reminders are local notifications on your device. On Android 13+, notification permission is requested when you turn reminders on. Optional product tips use a separate channel and Firebase only after you opt in under Settings → Privacy.',
+      'Order scheduling reminders are local notifications on your device. You may be asked for notification permission when you enable reminders or optional product tips. Optional product tips use Firebase only after you opt in under Settings → Privacy. On Android 13+, Android shows a runtime permission dialog for notifications when relevant.',
   },
   {
     question: 'What are Usage analytics and can I turn them off?',
@@ -50,7 +53,7 @@ const faqs: FaqItem[] = [
 
 const tips = [
   {
-    title: 'Back up before a phone upgrade',
+    title: 'Back up before a device upgrade',
     body: 'Use encrypted export in Settings. Keep both the file and the password you chose — the app cannot recover a lost password.',
   },
   {
@@ -63,19 +66,19 @@ const tips = [
   },
   {
     title: 'Airplane mode sanity check',
-    body: 'If something fails only online, it is likely Play billing, optional analytics, optional push tips, or optional Google Form sync — not core order saving.',
+    body: 'If something fails only online, it is likely in-app purchases through your app store, optional analytics, optional push tips, or optional Google Form sync — not core order saving.',
   },
 ];
 ---
 
 <MainLayout
   title="Support"
-  description="Help using OrderPocket offline on Android — FAQs, troubleshooting, and in-app guidance. No contact form; documentation-only support."
+  description="Help using OrderPocket offline on your device — FAQs, troubleshooting, in-app guidance, and a support request form."
 >
   <PageHeader
     eyebrow="Support"
-    title="Help without a ticket queue"
-    description="There is no public support email or contact form for OrderPocket yet. Use the guides below, in-app Settings → Privacy / About, and the Privacy Policy for accurate answers."
+    title="Help for OrderPocket"
+    description="Browse the FAQs and troubleshooting guides below. For privacy practices, see the Privacy Policy. If you still need help, use the contact form."
   />
 
   <section class="section">
@@ -83,17 +86,37 @@ const tips = [
       <article class="info-card">
         <h2>Where to find answers</h2>
         <ul>
-          <li><strong>In the app:</strong> Settings → Privacy, About, and backup sections explain what is stored locally and what is optional.</li>
-          <li><strong>On this site:</strong> <a href={pathTo('/privacy-policy')}>Privacy Policy</a> for data practices.</li>
-          <li><strong>During beta:</strong> Privacy questions go to whoever shared the APK with you, with device model and app version from Settings → About.</li>
+          <li>
+            <strong>In the app:</strong> Settings → Privacy, About, and backup sections explain what is
+            stored locally and what is optional.
+          </li>
+          <li>
+            <strong>On this site:</strong>{' '}
+            <a href={pathTo('/privacy-policy')}>Privacy Policy</a> for data practices.
+          </li>
+          <li class="get-app-item">
+            <strong>Get the app:</strong> Download OrderPocket on Android and iOS.
+            <DownloadButtons size="sm" class="support-downloads" />
+            {!appStoreAvailable && (
+              <span class="app-store-note">App Store listing coming soon.</span>
+            )}
+          </li>
+          <li>
+            <strong>When reporting an issue:</strong> include device model and app version from
+            Settings → About in your support request.
+          </li>
         </ul>
       </article>
-      <article class="info-card accent">
-        <h2>What we do not offer here</h2>
+      <article class="info-card accent still-need-help">
+        <h2>Still Need Help?</h2>
         <p>
-          No live chat, no message form, and no published support address. Anything that
-          pretends to send mail would not reach anyone — so this page stays documentation-only.
+          If you have a question, encountered a problem, or want to report a bug, please submit a
+          support request using our contact form. Include as much detail as possible so we can better
+          understand the issue.
         </p>
+        <Button href={supportFormUrl} external size="lg" class="support-contact-btn">
+          Contact OrderPocket Support
+        </Button>
       </article>
     </div>
   </section>
@@ -151,9 +174,36 @@ const tips = [
     font-size: 0.9375rem;
   }
 
+  .get-app-item {
+    list-style: none;
+    margin-left: -1.2rem;
+    padding-left: 0;
+  }
+
+  .get-app-item :global(.support-downloads) {
+    margin-top: 0.75rem;
+  }
+
+  .app-store-note {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
   .info-card p {
     margin: 0;
     font-size: 0.9375rem;
+  }
+
+  .still-need-help p {
+    margin-bottom: 1.25rem;
+    color: var(--color-text-muted);
+  }
+
+  .still-need-help :global(.support-contact-btn) {
+    width: 100%;
+    max-width: 22rem;
   }
 
   .narrow {
