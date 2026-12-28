@@ -2,8 +2,9 @@
 import { defineConfig } from 'astro/config';
 
 // GitHub Pages project site: https://<user>.github.io/<repo>/
-// Set CUSTOM_DOMAIN=true in CI when GitHub Pages serves a custom domain at the root.
-const useCustomDomain = process.env.CUSTOM_DOMAIN === 'true';
+// Root hosting: custom domain on GitHub Pages, or Netlify (always serves `dist/` at `/`).
+const useCustomDomain =
+  process.env.CUSTOM_DOMAIN === 'true' || process.env.NETLIFY === 'true';
 
 const [repoOwner, repoName] = process.env.GITHUB_REPOSITORY?.split('/') ?? [];
 
@@ -14,7 +15,7 @@ const githubRepo = process.env.GITHUB_PAGES_REPO ?? repoName ?? 'orderpocket';
 export default defineConfig({
   output: 'static',
   site: useCustomDomain
-    ? (process.env.SITE_URL ?? 'https://orderpocket.app')
+    ? (process.env.SITE_URL ?? process.env.URL ?? 'https://orderpocket.app')
     : `https://${githubUser}.github.io`,
   base: useCustomDomain ? '/' : `/${githubRepo}`,
   compressHTML: true,

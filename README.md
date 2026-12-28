@@ -1,6 +1,6 @@
 # OrderPocket marketing site (Astro)
 
-Static site for the OrderPocket app (Android and iOS). Deployed via **GitHub Actions** to **GitHub Pages**.
+Static site for the OrderPocket app (Android and iOS). Deployed via **GitHub Actions** to **GitHub Pages**, or to **Netlify** (root URL — see `netlify.toml`).
 
 ## Live URL (default)
 
@@ -9,6 +9,10 @@ Monorepo project site:
 **https://haroonfayyaz.github.io/orderpocket/**
 
 (Privacy policy URL for Play Console: `…/orderpocket/privacy-policy/`)
+
+## Netlify
+
+Connect the repo in Netlify; `netlify.toml` runs `npm run build` and publishes `dist/`. Netlify sets `NETLIFY=true` at build time, so Astro uses `base: '/'` and `site` from Netlify’s `URL` (or set `SITE_URL` for a custom domain).
 
 ## Custom domain later
 
